@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Send to 7ammly",
+  "version": "1.0.0",
+  "description": "Send the video you're watching (or any link) to the 7ammly app on this PC with one click.",
+  "action": { "default_title": "Download with 7ammly", "default_icon": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png" } },
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["contextMenus", "activeTab"]
+}

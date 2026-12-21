@@ -1,0 +1,9 @@
+# The Windows app. Same libraries as the home server, plus the window (pywebview) and the Recycle Bin (send2trash).
+flask>=3.0
+waitress
+requests
+yt-dlp[default,curl-cffi]
+gallery-dl
+pywebview>=5.3
+send2trash
+pyinstaller>=6.10
