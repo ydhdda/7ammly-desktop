@@ -330,7 +330,10 @@ window.DLIB = (() => {
                  font-weight:700; border:2px solid transparent; transition: border-color .2s, background .2s; cursor:text; }
   .done .fname:focus-within { border-color:var(--text); background:var(--chip); }
   .done .fname input { flex:0 1 auto; min-width:2ch; border:0; background:none; color:inherit; font:inherit; text-align:center; padding:0; outline:none; }
-  .done .fname span { opacity:.6; direction:ltr; }
+  .done .fname span { opacity:.6; }
+  /* the row follows the name's own direction, so the dot of ".mp4" always touches the name */
+  .done .fname:has(#fname:dir(rtl)) { direction:rtl; }
+  .done .fname:has(#fname:dir(ltr)) { direction:ltr; }
   .done .fname .measure { position:absolute; visibility:hidden; white-space:pre; opacity:1; direction:inherit; }
   .done .fname svg { width:16px; height:16px; flex:none; margin-inline-start:6px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; opacity:.6; }
   .done .stagger { opacity:0; transform:translateY(14px); }
@@ -4117,7 +4120,8 @@ renderLibRow();
       if (!stage.classList.contains('up') || stage.classList.contains('adm')) { stage.style.setProperty('--cen', '0px'); return; }
       const kids = [...stage.children].filter(el => !el.hidden && el.offsetParent && getComputedStyle(el).position !== 'absolute');
       if (!kids.length) return;
-      const top = kids[0].getBoundingClientRect().top, bottom = Math.max(...kids.map(el => el.getBoundingClientRect().bottom));
+      // offset sizes: a card that is still animating in already counts at its full size
+      const top = kids[0].offsetTop, bottom = Math.max(...kids.map(el => el.offsetTop + el.offsetHeight));
       const bar = document.querySelector('.top').getBoundingClientRect().bottom, tb = $('tabbar');
       const room = innerHeight - bar - (tb && tb.offsetParent ? tb.offsetHeight + 24 : 24);
       stage.style.setProperty('--cen', Math.max(0, Math.round((room - (bottom - top)) / 2 - 8)) + 'px');
