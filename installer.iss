@@ -1,6 +1,6 @@
 ; Inno Setup script: 7ammly-Setup.exe. Installs for the current user only (no admin prompt).
 #ifndef AppVer
-#define AppVer "1.0.1"
+#define AppVer "1.0.2"
 #endif
 [Setup]
 AppId=7ammly-desktop

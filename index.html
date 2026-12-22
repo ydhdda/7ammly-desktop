@@ -1144,6 +1144,9 @@ html[data-vw=A] .vfoot .vact .btn { margin:0; width:auto; padding:12px 22px; }
 .gear { width:34px; height:34px; border-radius:50%; border:0; background:none; color:var(--page); display:grid; place-items:center; padding:0; cursor:pointer; }
 .gear svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; transition:transform 1.4s cubic-bezier(.22,1,.36,1); }
 .gear:hover svg { transform:rotate(240deg); }
+/* the other colour schemes have a dark header in light mode: the gear matches the buttons beside it */
+html:is([data-scheme=burgundy], [data-scheme=forest], [data-scheme=graphite]):not([data-theme=dark]) .top .gear { color:#fff; }
+html[data-scheme=navy]:not([data-theme=dark]) .top .gear { color:var(--gold2); }
 #dset .srow { display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
 #dset .srow:first-of-type { border-top:0; }
 #dset .srow > div { flex:1; min-width:0; }
@@ -1174,8 +1177,23 @@ html[data-vw=A] .vfoot .vact .btn { margin:0; width:auto; padding:12px 22px; }
 /* the download screens sit in the middle of the window and glide when they grow or shrink */
 .stage.up:not(.adm) { padding-top:var(--cen, 0px); transition: padding-top .6s cubic-bezier(.22,1,.36,1); }
 /* update card + share menu + feedback */
-.dupd .bar { height:6px; border-radius:3px; background:color-mix(in srgb, var(--text) 18%, transparent); overflow:hidden; margin-top:8px; }
-.dupd .bar i { display:block; height:100%; width:0; background:var(--text); border-radius:3px; transition: width .3s; }
+/* update bar: slim and gold across the top of the window, the same in every colour scheme */
+#dupd { position:sticky; top:0; z-index:22; display:flex; align-items:center; background:#4a3a12; color:#fff; border-bottom:1px solid #7d6424; font-size:14px; letter-spacing:0; }
+#dupd .in { flex:1; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px 10px; padding:7px 0 7px; padding-inline-start:40px; }
+#dupdt { display:flex; gap:9px; margin-inline-end:8px; font-variant-numeric:tabular-nums; }
+#dupdt b { font-weight:700; } #dupdt span { color:#e3cf98; }
+#dupd .ub { background:none; border:1px solid #a88732; color:#f0d58a; border-radius:7px; padding:4px 14px; font:600 13.5px/1.4 inherit; font-family:inherit; cursor:pointer; transition:background .2s, border-color .2s; }
+#dupd .ub:hover { background:rgba(240,213,138,.14); border-color:#f0d58a; }
+#dupd .ub:disabled { opacity:.55; cursor:default; background:none; }
+#dupd .ub:focus-visible, #dupd .x:focus-visible { outline:2px solid #f0d58a; outline-offset:2px; }
+#dupd .x { flex:none; width:40px; align-self:stretch; background:none; border:0; color:#e3cf98; font-size:20px; line-height:1; cursor:pointer; }
+#dupd .bar { position:absolute; inset-inline:0; bottom:-1px; height:3px; margin:0; border-radius:0; background:none; }
+@media (max-width:520px) { #dupd .in { padding-block:8px; } #dupdt { flex-basis:100%; justify-content:center; margin:0; } }
+#dupd .bar i { display:block; height:100%; width:0; background:#f0c14b; transition:width .3s; }
+#dupdl { position:absolute; top:100%; inset-inline:0; margin:1px 0 0; padding:12px max(24px, calc(50% - 260px)) 14px; list-style:none; background:#3c2f0e; box-shadow:0 18px 30px -18px rgba(0,0,0,.6); max-height:50vh; overflow:auto; direction:ltr; text-align:left; line-height:1.5; }
+#dupdl li { padding:3px 0 3px 16px; position:relative; } #dupdl li::before { content:""; position:absolute; left:2px; top:12px; width:5px; height:5px; border-radius:50%; background:#f0c14b; }
+.top { top:var(--updh, 0px); }
+main { min-height:calc(100dvh - var(--updh, 0px)); }
 .dshm { position:fixed; z-index:60; min-width:220px; padding:6px; border-radius:18px; background:color-mix(in srgb, var(--card) 88%, transparent);
         color:var(--text); backdrop-filter:blur(40px) saturate(1.6); -webkit-backdrop-filter:blur(40px) saturate(1.6);
         box-shadow:0 18px 40px -12px rgba(0,0,0,.5), 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent); }
@@ -3781,7 +3799,7 @@ renderLibRow();
     'Merging video + audio…': 'جارٍ دمج الصورة والصوت…', 'That file is in use. Close it and try again.': 'الملف مستخدم الآن. أغلقه وحاول مرة أخرى.',
     'Everything you download, in one place.': 'كل ما تحمّله، في مكان واحد.', 'Finish or cancel this download first.': 'أكمل هذا التحميل أو ألغِه أولًا.',
     'Colours': 'الألوان', 'Language': 'اللغة', 'App updates': 'تحديثات التطبيق', 'Check for updates': 'ابحث عن تحديثات',
-    '7ammly {v} is out. Update now?': 'نزل 7ammly {v}. تحدّثه الآن؟', 'Update': 'حدّث', 'Later': 'لاحقًا',
+    'to': 'إلى', 'Download and install': 'حمّل وثبّت', "See what's new": 'شوف الجديد', 'Later': 'لاحقًا',
     'Downloading the update… {p}%': 'جارٍ تحميل التحديث… {p}%', 'Install and restart': 'ثبّت وأعد التشغيل',
     "Couldn't check for updates. Check your internet and try again.": 'تعذّر البحث عن تحديثات. تحقّق من الإنترنت وحاول مرة أخرى.',
     "Couldn't download the update. Try again later.": 'تعذّر تحميل التحديث. حاول لاحقًا.', 'Wait for your downloads to finish, then update.': 'انتظر حتى تنتهي تحميلاتك ثم حدّث.',
@@ -4059,25 +4077,35 @@ renderLibRow();
       else setT(b, "You're up to date.");
     } catch { b.disabled = false; setT(b, 'Check for updates'); toast("Couldn't check for updates. Check your internet and try again.", true); }
   };
-  form.insertAdjacentHTML('beforebegin', '<div class="card clipcard dupd" id="dupd" hidden><div class="ct"><b id="dupdt"></b><div class="bar" hidden><i></i></div></div><button class="btn" id="dupdgo" type="button" data-i18n>Update</button><button class="x" id="dupdx" type="button" aria-label="Later" data-i18n-aria>×</button></div>');
+  document.body.insertAdjacentHTML('afterbegin', '<div id="dupd" role="status" hidden><div class="in"><span id="dupdt"></span><button class="ub" id="dupdgo" type="button" data-i18n>Download and install</button><button class="ub" id="dupdn" type="button" aria-expanded="false" data-i18n>See what\'s new</button></div><button class="x" id="dupdx" type="button" aria-label="Later" data-i18n-aria>×</button><ul id="dupdl" hidden></ul><div class="bar" hidden><i></i></div></div>');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--updh', $('dupd').offsetHeight + 'px')).observe($('dupd'));   // the header sticks below the bar
+  const updTitle = () => {   // "v1.0.0 to v1.0.1"
+    const el = (t, x) => Object.assign(document.createElement(t), { textContent: x }), to = el('span', ''); setT(to, 'to');
+    $('dupdt').replaceChildren(el('b', 'v' + upd.now), to, el('b', 'v' + upd.latest));
+  };
   applyLang();
   setTimeout(async () => {
     let r; try { r = await (await fetch('/api/app/check')).json(); } catch { return; }
     if (!r || !r.newer) return;
     const skip = JSON.parse(localStorage.getItem('updLater') || '{}');
     if (skip.v === r.latest && Date.now() - skip.t < 864e5) return;   // "Later" waits a day
-    upd.latest = r.latest;
-    $('dupdt').textContent = fill('7ammly {v} is out. Update now?', { v: r.latest });
+    upd.latest = r.latest; upd.now = r.version; updTitle();
+    const news = (r.notes || '').split('\n').filter(l => /^\s*[-*] /.test(l)).map(l => l.replace(/^\s*[-*] /, '').replace(/[`*]/g, '').trim());
+    $('dupdl').replaceChildren(...news.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    $('dupdn').hidden = !news.length;
     $('dupd').hidden = false;
-    $('dupd').animate([{ opacity: 0, transform: 'translateY(-10px) scale(.98)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+    $('dupd').animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
   }, 5000);
   $('dupdx').onclick = () => { $('dupd').hidden = true; localStorage.setItem('updLater', JSON.stringify({ v: upd.latest, t: Date.now() })); };
+  const news = on => { $('dupdl').hidden = !on; $('dupdn').setAttribute('aria-expanded', on); };
+  $('dupdn').onclick = () => news($('dupdl').hidden);
+  document.addEventListener('click', e => { if (!e.target.closest('#dupd')) news(false); });
   $('dupdgo').onclick = async () => {
-    const go = $('dupdgo');
+    const go = $('dupdgo'), bar = $('dupd').querySelector('.bar');
     if (go._state === 'install') return install();
-    go.disabled = true; $('dupd').querySelector('.bar').hidden = false;
-    const ok = await startUpdate($('dupdt'), $('dupd').querySelector('.bar i'));
-    go.disabled = false;
+    go.disabled = true; bar.hidden = false;
+    const ok = await startUpdate($('dupdt'), bar.firstChild);
+    go.disabled = false; bar.hidden = true; updTitle();   // if it failed, it's ready to try again
     if (ok) { go._state = 'install'; setT(go, 'Install and restart'); }
   };
 

@@ -4,7 +4,7 @@
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 Set-Location $PSScriptRoot
-$ver = if ($env:APP_VERSION) { $env:APP_VERSION } else { "1.0.1" }
+$ver = if ($env:APP_VERSION) { $env:APP_VERSION } else { "1.0.2" }
 $cache = Join-Path $PSScriptRoot ".build"
 New-Item -ItemType Directory -Force $cache | Out-Null
 

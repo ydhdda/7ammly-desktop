@@ -30,7 +30,7 @@ from flask import Response, jsonify, request, send_file  # noqa: E402
 
 app = core.app
 TOKEN = secrets.token_urlsafe(24)
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 on_link = None        # set by main.py: show a link in the window (from the extension or a second launch)
 on_restart = None     # set by main.py: restart the app (after a yt-dlp update)
 on_pick_folder = None  # set by main.py: folder picker
